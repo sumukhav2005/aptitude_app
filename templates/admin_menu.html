@@ -1,0 +1,69 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<div class="overlay">
+<div class="container fade">
+
+<h1>Admin Dashboard</h1>
+
+<p>
+From here you can control the exam, manage students,
+add questions, and download reports.
+</p>
+
+<div class="card">
+
+<h2>Exam Control</h2>
+
+<p>
+Exam Status:
+<b>
+{% if status == 1 %}
+Running
+{% else %}
+Stopped
+{% endif %}
+</b>
+</p>
+
+<a href="/start-exam">
+<button>Start Exam</button>
+</a>
+
+<a href="/stop-exam">
+<button>Stop Exam</button>
+</a>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h2>Management Panel</h2>
+
+<a href="/add-questions">
+<button>Add Questions</button>
+</a>
+
+<a href="/view-results">
+<button>View Results</button>
+</a>
+
+<a href="/manage-students">
+<button>Manage Students</button>
+</a>
+
+<a href="/download-excel">
+<button>Download Excel</button>
+</a>
+
+<hr>
+
+<a href="/reset-day">
+<button style="background:#e74c3c;">Reset For New Day</button>
+</a>
+
+</div>
+
+</div>
+</div>

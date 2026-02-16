@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Students</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>Add Student</h2>
+
+    <form method="POST" action="/add-student">
+        <input type="text" name="name" placeholder="Student Name" required>
+        <input type="text" name="usn" placeholder="USN" required>
+        <button class="btn-primary">Add Student</button>
+    </form>
+
+    <hr>
+
+    <h2>Class Student List</h2>
+
+    <table>
+        <tr>
+            <th>USN</th>
+            <th>Name</th>
+            <th>Action</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student["usn"] }}</td>
+            <td>{{ student["name"] }}</td>
+            <td>
+                <form method="POST" action="/remove-student">
+                    <input type="hidden" name="usn" value="{{ student['usn'] }}">
+                    <button class="btn-danger">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/admin-dashboard">
+        <button class="btn-primary">Back to Dashboard</button>
+    </a>
+</div>
+
+</body>
+</html>

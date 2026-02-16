@@ -1,0 +1,53 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<div class="overlay">
+<div class="container fade">
+
+<h1>Add Aptitude Question</h1>
+
+<p>
+Create daily aptitude questions for students.
+Make sure the correct answer is entered properly.
+</p>
+
+<div class="card">
+
+<h2>Question {{ qno }}</h2>
+
+<form method="POST">
+
+<input type="hidden" name="qno" value="{{ qno }}">
+
+<label>Question</label>
+<input name="question">
+
+<label>Option 1</label>
+<input name="o1">
+
+<label>Option 2</label>
+<input name="o2">
+
+<label>Option 3</label>
+<input name="o3">
+
+<label>Option 4</label>
+<input name="o4">
+
+<label>Correct Answer</label>
+<input name="ans">
+
+<br>
+<button>Add Question</button>
+
+</form>
+
+<br>
+
+<a href="/admin-menu">
+<button>Back to Dashboard</button>
+</a>
+
+</div>
+
+</div>
+</div>

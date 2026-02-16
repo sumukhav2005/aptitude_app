@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<h3>Add Question {{ qno }}</h3>
+<form method="POST" action="/add-question">
+
+<input type="hidden" name="qno" value="{{ qno }}">
+
+Question:<br>
+<input name="question"><br><br>
+
+Option1:<br>
+<input name="o1"><br><br>
+
+Option2:<br>
+<input name="o2"><br><br>
+
+Option3:<br>
+<input name="o3"><br><br>
+
+Option4:<br>
+<input name="o4"><br><br>
+
+Answer:<br>
+<input name="ans"><br><br>
+
+<button>Add Question</button>
+</form>
+
+<hr>
+
+<p>Total Students Attended: {{ total }}</p>
+
+<table border="1">
+<tr>
+<th>Name</th>
+<th>USN</th>
+<th>Marks</th>
+</tr>
+
+{% for r in rows %}
+<tr>
+<td>{{ r[0] }}</td>
+<td>{{ r[1] }}</td>
+<td>{{ r[2] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Absent Students</h3>
+<ul>
+{% for s in absent %}
+<li>{{ s[0] }} - {{ s[1] }}</li>
+{% endfor %}
+</ul>
+
+<h3>Add Student</h3>
+<form method="POST" action="/add-student">
+Name:<br>
+<input name="name"><br>
+USN:<br>
+<input name="usn"><br><br>
+<button>Add Student</button>
+</form>
+
+<br><br>
+<a href="/download-excel">
+<button>Download Excel</button>
+</a>
+
+</body>
+</html>

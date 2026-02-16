@@ -1,0 +1,41 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<div class="overlay">
+<div class="container fade">
+
+<h1>Student Results</h1>
+
+<p>
+This page shows the attendance and marks of students
+who attempted the aptitude test.
+</p>
+
+<div class="card">
+
+<table>
+<tr>
+<th>Name</th>
+<th>USN</th>
+<th>Marks</th>
+</tr>
+
+{% for r in rows %}
+<tr>
+<td>{{ r[0] }}</td>
+<td>{{ r[1] }}</td>
+<td>{{ r[2] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/admin-menu">
+<button>Back to Dashboard</button>
+</a>
+
+</div>
+
+</div>
+</div>

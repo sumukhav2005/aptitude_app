@@ -1,0 +1,90 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(120deg, #4facfe, #00f2fe);
+    min-height: 100vh;
+}
+
+.overlay {
+    background: rgba(255,255,255,0.95);
+    min-height: 100vh;
+    padding-bottom: 40px;
+}
+
+.container {
+    width: 70%;
+    margin: auto;
+    text-align: center;
+    padding: 30px;
+}
+
+h1 {
+    font-size: 34px;
+    color: #333;
+}
+
+h2 {
+    color: #444;
+}
+
+p {
+    color: #666;
+    font-size: 16px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+button {
+    background: #2b7cff;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 6px;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #1a5ed8;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #2b7cff;
+    color: white;
+}
+
+td, th {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+.fade {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
