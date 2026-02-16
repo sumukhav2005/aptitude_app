@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, session, send_file
+from flask import Flask, render_template, request, redirect, url_for, session, send_file
 import sqlite3
 import pandas as pd
 from datetime import datetime
@@ -7,9 +7,8 @@ import os
 app = Flask(__name__)
 app.secret_key = "aptitude_secret"
 
-
-ADMIN_EMAIL = "adminteacher@gmail.com"
-ADMIN_PASSWORD = "admin1234"
+ADMIN_EMAIL = "admin@gmail.com"
+ADMIN_PASSWORD = "1234"
 
 
 # ---------------- DATABASE ----------------
@@ -84,8 +83,6 @@ def admin_login():
 
 @app.route("/admin-menu")
 def admin_menu():
-    if "admin" not in session:
-        return redirect("/admin-login")
     return render_template("admin_menu.html")
 
 
@@ -106,6 +103,39 @@ def stop_exam():
     conn.commit()
     conn.close()
     return redirect("/admin-menu")
+
+
+# ---------------- ADD QUESTIONS ----------------
+@app.route("/add-questions", methods=["GET", "POST"])
+def add_questions():
+    conn = get_db()
+
+    next_qno = conn.execute(
+        "SELECT IFNULL(MAX(id),0)+1 FROM questions"
+    ).fetchone()[0]
+
+    if request.method == "POST":
+        conn.execute("""
+        INSERT INTO questions (question, option1, option2, option3, option4, answer)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """, (
+            request.form["question"],
+            request.form["option1"],
+            request.form["option2"],
+            request.form["option3"],
+            request.form["option4"],
+            request.form["answer"]
+        ))
+        conn.commit()
+
+    questions = conn.execute("SELECT * FROM questions").fetchall()
+    conn.close()
+
+    return render_template(
+        "add_questions.html",
+        questions=questions,
+        next_qno=next_qno
+    )
 
 
 # ---------------- STUDENT LOGIN ----------------
@@ -143,8 +173,7 @@ def submit_exam():
 
     score = 0
     for q in questions:
-        selected = request.form.get(f"q{q['id']}")
-        if selected == q["answer"]:
+        if request.form.get(f"q{q['id']}") == q["answer"]:
             score += 1
 
     conn.execute(
@@ -158,28 +187,6 @@ def submit_exam():
     return render_template("score.html", score=score)
 
 
-# ---------------- ADD QUESTIONS ----------------
-@app.route("/add-questions", methods=["GET", "POST"])
-def add_questions():
-    if request.method == "POST":
-        conn = get_db()
-        conn.execute("""
-            INSERT INTO questions (question, option1, option2, option3, option4, answer)
-            VALUES (?, ?, ?, ?, ?, ?)
-        """, (
-            request.form["question"],
-            request.form["option1"],
-            request.form["option2"],
-            request.form["option3"],
-            request.form["option4"],
-            request.form["answer"]
-        ))
-        conn.commit()
-        conn.close()
-
-    return render_template("add_questions.html")
-
-
 # ---------------- MANAGE STUDENTS ----------------
 @app.route("/manage-students")
 def manage_students():
@@ -191,17 +198,11 @@ def manage_students():
 
 @app.route("/add-student", methods=["POST"])
 def add_student():
-    name = request.form["name"].strip()
-    usn = request.form["usn"].strip()
-
-    if name == "" or usn == "":
-        return redirect("/manage-students")
-
     conn = get_db()
-    conn.execute("INSERT OR IGNORE INTO students VALUES (?, ?)", (name, usn))
+    conn.execute("INSERT OR IGNORE INTO students VALUES (?, ?)",
+                 (request.form["name"], request.form["usn"]))
     conn.commit()
     conn.close()
-
     return redirect("/manage-students")
 
 
@@ -244,7 +245,7 @@ def download_excel():
     return send_file(filename, as_attachment=True)
 
 
-# ---------------- RESET SYSTEM ----------------
+# ---------------- RESET ----------------
 @app.route("/reset")
 def reset():
     conn = get_db()
@@ -252,11 +253,6 @@ def reset():
     conn.execute("DELETE FROM questions")
     conn.commit()
     conn.close()
-
-    for f in os.listdir():
-        if f.startswith("attendance_report_"):
-            os.remove(f)
-
     return redirect("/admin-menu")
 
 

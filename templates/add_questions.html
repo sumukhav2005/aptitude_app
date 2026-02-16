@@ -1,4 +1,10 @@
-<link rel="stylesheet" href="/static/style.css">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
 
 <div class="overlay">
 <div class="container fade">
@@ -7,39 +13,50 @@
 
 <p>
 Create daily aptitude questions for students.
-Make sure the correct answer is entered properly.
 </p>
 
 <div class="card">
 
-<h2>Question {{ qno }}</h2>
+<h2>Add Question {{ next_qno }}</h2>
 
 <form method="POST">
 
-<input type="hidden" name="qno" value="{{ qno }}">
-
 <label>Question</label>
-<input name="question">
+<input name="question" required>
 
 <label>Option 1</label>
-<input name="o1">
+<input name="option1" required>
 
 <label>Option 2</label>
-<input name="o2">
+<input name="option2" required>
 
 <label>Option 3</label>
-<input name="o3">
+<input name="option3" required>
 
 <label>Option 4</label>
-<input name="o4">
+<input name="option4" required>
 
 <label>Correct Answer</label>
-<input name="ans">
+<input name="answer" required>
 
 <br>
 <button>Add Question</button>
 
 </form>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h2>Questions Added</h2>
+
+{% for q in questions %}
+<p><b>Question {{ q['id'] }}:</b> {{ q['question'] }}</p>
+{% endfor %}
+
+</div>
 
 <br>
 
@@ -48,6 +65,7 @@ Make sure the correct answer is entered properly.
 </a>
 
 </div>
+</div>
 
-</div>
-</div>
+</body>
+</html>
