@@ -1,4 +1,10 @@
-<link rel="stylesheet" href="/static/style.css">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
 
 <div class="overlay">
 <div class="container fade">
@@ -19,23 +25,32 @@ who attempted the aptitude test.
 <th>Marks</th>
 </tr>
 
-{% for r in rows %}
+{% if rows %}
+    {% for r in rows %}
+    <tr>
+        <td>{{ r[0] }}</td>
+        <td>{{ r[1] }}</td>
+        <td>{{ r[2] }}</td>
+    </tr>
+    {% endfor %}
+{% else %}
 <tr>
-<td>{{ r[0] }}</td>
-<td>{{ r[1] }}</td>
-<td>{{ r[2] }}</td>
+<td colspan="3">No results available.</td>
 </tr>
-{% endfor %}
+{% endif %}
 
 </table>
 
 <br>
 
 <a href="/admin-menu">
-<button>Back to Dashboard</button>
+<button type="button">Back to Dashboard</button>
 </a>
 
 </div>
 
 </div>
 </div>
+
+</body>
+</html>

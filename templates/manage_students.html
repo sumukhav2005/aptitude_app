@@ -2,48 +2,59 @@
 <html>
 <head>
     <title>Manage Students</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
+<div class="overlay">
+<div class="container fade">
+
+<h1>Manage Students</h1>
+
 <div class="card">
-    <h2>Add Student</h2>
+<h2>Add Student</h2>
 
-    <form method="POST" action="/add-student">
-        <input type="text" name="name" placeholder="Student Name" required>
-        <input type="text" name="usn" placeholder="USN" required>
-        <button class="btn-primary">Add Student</button>
-    </form>
+<form method="POST" action="/add-student">
+    <input type="text" name="name" placeholder="Student Name" required>
+    <input type="text" name="usn" placeholder="USN" required>
+    <button type="submit">Add Student</button>
+</form>
+</div>
 
-    <hr>
+<br>
 
-    <h2>Class Student List</h2>
+<div class="card">
+<h2>Class Student List</h2>
 
-    <table>
-        <tr>
-            <th>USN</th>
-            <th>Name</th>
-            <th>Action</th>
-        </tr>
+<table>
+<tr>
+<th>USN</th>
+<th>Name</th>
+<th>Action</th>
+</tr>
 
-        {% for student in students %}
-        <tr>
-            <td>{{ student["usn"] }}</td>
-            <td>{{ student["name"] }}</td>
-            <td>
-                <form method="POST" action="/remove-student">
-                    <input type="hidden" name="usn" value="{{ student['usn'] }}">
-                    <button class="btn-danger">Remove</button>
-                </form>
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
+{% for student in students %}
+<tr>
+<td>{{ student["usn"] }}</td>
+<td>{{ student["name"] }}</td>
+<td>
+<form method="POST" action="/remove-student">
+<input type="hidden" name="usn" value="{{ student['usn'] }}">
+<button type="submit" style="background:#e74c3c;">Remove</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
 
-    <br>
-    <a href="/admin-dashboard">
-        <button class="btn-primary">Back to Dashboard</button>
-    </a>
+<br>
+
+<a href="/admin-menu">
+<button type="button">Back to Dashboard</button>
+</a>
+
+</div>
 </div>
 
 </body>

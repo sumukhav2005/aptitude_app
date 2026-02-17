@@ -1,34 +1,42 @@
-<link rel="stylesheet" href="/static/style.css">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aptitude Test</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
-<style>
-body {
-    user-select: none;
-}
-</style>
+    <style>
+        .card form {
+            text-align: left !important;
+        }
+
+        .question {
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .option {
+            display: flex;
+            align-items: left;
+            justify-content: flex-start;
+            margin: 6px 0;
+        }
+
+        .option input {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
 
 <script>
-// Disable right click
 document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("copy", e => e.preventDefault());
 
-// Disable copy shortcuts
-document.addEventListener("keydown", function(e) {
-    if (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's')) {
-        e.preventDefault();
-    }
-
-    if (e.key === "F12") {
-        e.preventDefault();
-    }
-
-    if (e.ctrlKey && e.shiftKey && e.key === "I") {
-        e.preventDefault();
-    }
-});
-
-// Blur page when user switches tab
 document.addEventListener("visibilitychange", function() {
     if (document.hidden) {
-        document.body.innerHTML = "<h1 style='text-align:center;margin-top:100px;'>Exam Blocked</h1>";
+        fetch("/block-exam", {method: "POST"});
+        document.body.innerHTML =
+        "<h1 style='text-align:center;margin-top:120px;'>Exam Blocked</h1>";
     }
 });
 </script>
@@ -38,33 +46,50 @@ document.addEventListener("visibilitychange", function() {
 
 <h1>Aptitude Test</h1>
 
-<p>
-Copying questions is disabled during the exam.
-Switching tabs will block the test.
-</p>
-
 <div class="card">
 
 <form method="POST" action="/submit-test">
 
-<input name="name" placeholder="Your Name">
-<input name="usn" placeholder="USN">
+<p><b>Name:</b> {{ session["student_name"] }}</p>
+<p><b>USN:</b> {{ session["student_usn"] }}</p>
 
 <hr>
 
 {% for q in questions %}
-<p><b>Question {{ q[0] }}:</b> {{ q[1] }}</p>
+<div class="question">
+Question {{ loop.index }}: {{ q["question"] }}
+</div>
 
-<input type="radio" name="q{{q[0]}}" value="{{q[2]}}"> {{q[2]}}<br>
-<input type="radio" name="q{{q[0]}}" value="{{q[3]}}"> {{q[3]}}<br>
-<input type="radio" name="q{{q[0]}}" value="{{q[4]}}"> {{q[4]}}<br>
-<input type="radio" name="q{{q[0]}}" value="{{q[5]}}"> {{q[5]}}<br><br>
+<label class="option">
+<input type="radio" name="q{{q['id']}}" value="1" required>
+{{ q["option1"] }}
+</label>
+
+<label class="option">
+<input type="radio" name="q{{q['id']}}" value="2">
+{{ q["option2"] }}
+</label>
+
+<label class="option">
+<input type="radio" name="q{{q['id']}}" value="3">
+{{ q["option3"] }}
+</label>
+
+<label class="option">
+<input type="radio" name="q{{q['id']}}" value="4">
+{{ q["option4"] }}
+</label>
+
 {% endfor %}
 
-<button>Submit Test</button>
+<br>
+<button type="submit">Submit Test</button>
 
 </form>
 
 </div>
 </div>
 </div>
+
+</body>
+</html>

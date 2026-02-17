@@ -1,4 +1,10 @@
-<link rel="stylesheet" href="/static/style.css">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
 
 <div class="overlay">
 <div class="container fade">
@@ -16,11 +22,11 @@ attendance, and student performance from this dashboard.
 
 <form method="POST" autocomplete="off">
 
-<input name="email" placeholder="Admin Email" autocomplete="off">
-<input type="password" name="password" placeholder="Password" autocomplete="off">
+<input type="email" name="email" placeholder="Admin Email" required>
+<input type="password" name="password" placeholder="Password" required>
 
 <br>
-<button>Login to Dashboard</button>
+<button type="submit">Login to Dashboard</button>
 
 </form>
 
@@ -28,3 +34,6 @@ attendance, and student performance from this dashboard.
 
 </div>
 </div>
+
+</body>
+</html>

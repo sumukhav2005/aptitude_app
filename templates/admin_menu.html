@@ -1,4 +1,10 @@
-<link rel="stylesheet" href="/static/style.css">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
 
 <div class="overlay">
 <div class="container fade">
@@ -26,11 +32,11 @@ Stopped
 </p>
 
 <a href="/start-exam">
-<button>Start Exam</button>
+<button type="button">Start Exam</button>
 </a>
 
 <a href="/stop-exam">
-<button>Stop Exam</button>
+<button type="button">Stop Exam</button>
 </a>
 
 </div>
@@ -42,28 +48,33 @@ Stopped
 <h2>Management Panel</h2>
 
 <a href="/add-questions">
-<button>Add Questions</button>
+<button type="button">Add Questions</button>
 </a>
 
 <a href="/view-results">
-<button>View Results</button>
+<button type="button">View Results</button>
 </a>
 
 <a href="/manage-students">
-<button>Manage Students</button>
+<button type="button">Manage Students</button>
 </a>
 
 <a href="/download-excel">
-<button>Download Excel</button>
+<button type="button">Download Excel</button>
 </a>
 
 <hr>
 
 <a href="/reset-day">
-<button style="background:#e74c3c;">Reset For New Day</button>
+<button type="button" style="background:#e74c3c;">
+Reset For New Day
+</button>
 </a>
 
 </div>
 
 </div>
 </div>
+
+</body>
+</html>

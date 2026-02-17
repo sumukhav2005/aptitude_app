@@ -11,9 +11,7 @@
 
 <h1>Add Aptitude Question</h1>
 
-<p>
-Create daily aptitude questions for students.
-</p>
+<p>Create daily aptitude questions for students.</p>
 
 <div class="card">
 
@@ -21,26 +19,25 @@ Create daily aptitude questions for students.
 
 <form method="POST">
 
-<label>Question</label>
-<input name="question" required>
+<label>Question</label><br>
+<input type="text" name="question" required><br>
 
-<label>Option 1</label>
-<input name="option1" required>
+<label>Option 1</label><br>
+<input type="text" name="option1" required><br>
 
-<label>Option 2</label>
-<input name="option2" required>
+<label>Option 2</label><br>
+<input type="text" name="option2" required><br>
 
-<label>Option 3</label>
-<input name="option3" required>
+<label>Option 3</label><br>
+<input type="text" name="option3" required><br>
 
-<label>Option 4</label>
-<input name="option4" required>
+<label>Option 4</label><br>
+<input type="text" name="option4" required><br>
 
-<label>Correct Answer</label>
-<input name="answer" required>
+<label>Correct Answer (1 / 2 / 3 / 4)</label><br>
+<input type="number" name="answer" min="1" max="4" required><br><br>
 
-<br>
-<button>Add Question</button>
+<button type="submit">Add Question</button>
 
 </form>
 
@@ -52,16 +49,20 @@ Create daily aptitude questions for students.
 
 <h2>Questions Added</h2>
 
-{% for q in questions %}
-<p><b>Question {{ q['id'] }}:</b> {{ q['question'] }}</p>
-{% endfor %}
+{% if questions %}
+    {% for q in questions %}
+        <p><b>Question {{ loop.index }}:</b> {{ q['question'] }}</p>
+    {% endfor %}
+{% else %}
+    <p>No questions added yet.</p>
+{% endif %}
 
 </div>
 
 <br>
 
 <a href="/admin-menu">
-<button>Back to Dashboard</button>
+    <button>Back to Dashboard</button>
 </a>
 
 </div>

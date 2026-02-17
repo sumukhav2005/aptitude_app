@@ -1,3 +1,9 @@
+/* Reset */
+* {
+    box-sizing: border-box;
+}
+
+/* Page background */
 body {
     margin: 0;
     font-family: "Segoe UI", Arial, sans-serif;
@@ -5,26 +11,31 @@ body {
     min-height: 100vh;
 }
 
+/* White overlay */
 .overlay {
-    background: rgba(255,255,255,0.95);
+    background: rgba(255, 255, 255, 0.95);
     min-height: 100vh;
-    padding-bottom: 40px;
+    padding: 30px 0 40px 0;
 }
 
+/* Main container */
 .container {
     width: 70%;
+    max-width: 900px;
     margin: auto;
     text-align: center;
-    padding: 30px;
 }
 
+/* Headings */
 h1 {
     font-size: 34px;
     color: #333;
+    margin-bottom: 10px;
 }
 
 h2 {
     color: #444;
+    margin-bottom: 15px;
 }
 
 p {
@@ -32,14 +43,16 @@ p {
     font-size: 16px;
 }
 
+/* Card layout */
 .card {
     background: white;
     padding: 25px;
     border-radius: 14px;
-    box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
     margin-top: 20px;
 }
 
+/* Buttons */
 button {
     background: #2b7cff;
     color: white;
@@ -49,7 +62,7 @@ button {
     font-size: 15px;
     cursor: pointer;
     margin: 6px;
-    transition: 0.2s;
+    transition: all 0.2s ease;
 }
 
 button:hover {
@@ -57,17 +70,21 @@ button:hover {
     background: #1a5ed8;
 }
 
+/* Inputs */
 input {
     width: 90%;
     padding: 10px;
     border-radius: 6px;
     border: 1px solid #ccc;
     margin-bottom: 12px;
+    font-size: 14px;
 }
 
+/* Tables */
 table {
     width: 100%;
     border-collapse: collapse;
+    margin-top: 15px;
 }
 
 th {
@@ -78,13 +95,56 @@ th {
 td, th {
     padding: 10px;
     border: 1px solid #ddd;
+    text-align: center;
 }
 
+/* Animation */
 .fade {
     animation: fadeIn 0.6s ease-in-out;
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .container {
+        width: 92%;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    input {
+        width: 100%;
+    }
+}
+
+/* ---------------- EXAM RADIO FIX ---------------- */
+/* This does NOT affect other pages */
+
+.card form {
+    text-align: left;
+}
+
+.card label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 6px 0;
+    width: 100%;
+}
+
+.card input[type="radio"] {
+    width: auto;
+    margin-right: 6px;
 }

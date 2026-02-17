@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, session, send_file
+from flask import Flask, render_template, request, redirect, session, send_file
 import sqlite3
 import pandas as pd
 from datetime import datetime
@@ -7,35 +7,15 @@ import os
 app = Flask(__name__)
 app.secret_key = "aptitude_secret"
 
-ADMIN_EMAIL = "admin@gmail.com"
-ADMIN_PASSWORD = "1234"
+ADMIN_EMAIL = "adminteacher@gmail.com"
+ADMIN_PASSWORD = "admin1234"
 
 
 # ---------------- DATABASE ----------------
-def init_db():
-    conn = get_db()
-
-    conn.execute("""
-    CREATE TABLE IF NOT EXISTS students (
-        name TEXT,
-        usn TEXT PRIMARY KEY
-    )
-    """)
-
-    conn.execute("""
-    CREATE TABLE IF NOT EXISTS questions (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        qno INTEGER,
-        question TEXT,
-        option1 TEXT,
-        option2 TEXT,
-        option3 TEXT,
-        option4 TEXT,
-        answer TEXT
-    )
-    """)
-
-    conn.commit()
+def get_db():
+    conn = sqlite3.connect("database.db")
+    conn.row_factory = sqlite3.Row
+    return conn
 
 
 def init_db():
@@ -60,11 +40,12 @@ def init_db():
     )
     """)
 
+    # marks stored as TEXT to allow BLOCKED
     conn.execute("""
     CREATE TABLE IF NOT EXISTS results (
         name TEXT,
         usn TEXT,
-        marks INTEGER
+        marks TEXT
     )
     """)
 
@@ -97,13 +78,19 @@ def admin_login():
         if request.form["email"] == ADMIN_EMAIL and request.form["password"] == ADMIN_PASSWORD:
             session["admin"] = True
             return redirect("/admin-menu")
-
     return render_template("admin_login.html")
 
 
 @app.route("/admin-menu")
 def admin_menu():
-    return render_template("admin_menu.html")
+    if "admin" not in session:
+        return redirect("/admin-login")
+
+    conn = get_db()
+    status = conn.execute("SELECT status FROM exam_status WHERE id=1").fetchone()[0]
+    conn.close()
+
+    return render_template("admin_menu.html", status=status)
 
 
 # ---------------- START / STOP EXAM ----------------
@@ -125,39 +112,6 @@ def stop_exam():
     return redirect("/admin-menu")
 
 
-# ---------------- ADD QUESTIONS ----------------
-@app.route("/add-questions", methods=["GET", "POST"])
-def add_questions():
-    conn = get_db()
-
-    next_qno = conn.execute(
-        "SELECT IFNULL(MAX(id),0)+1 FROM questions"
-    ).fetchone()[0]
-
-    if request.method == "POST":
-        conn.execute("""
-        INSERT INTO questions (question, option1, option2, option3, option4, answer)
-        VALUES (?, ?, ?, ?, ?, ?)
-        """, (
-            request.form["question"],
-            request.form["option1"],
-            request.form["option2"],
-            request.form["option3"],
-            request.form["option4"],
-            request.form["answer"]
-        ))
-        conn.commit()
-
-    questions = conn.execute("SELECT * FROM questions").fetchall()
-    conn.close()
-
-    return render_template(
-        "add_questions.html",
-        questions=questions,
-        next_qno=next_qno
-    )
-
-
 # ---------------- STUDENT LOGIN ----------------
 @app.route("/student-login", methods=["GET", "POST"])
 def student_login():
@@ -177,34 +131,91 @@ def student_login():
 
 
 # ---------------- EXAM PAGE ----------------
-@app.route("/exam")
+@app.route("/exam", methods=["GET", "POST"])
 def exam():
+    conn = get_db()
+    status = conn.execute("SELECT status FROM exam_status WHERE id=1").fetchone()[0]
+    conn.close()
+
+    # Exam must be started by admin
+    if status == 0:
+        return "Exam not started yet"
+
+    # When student submits login form
+    if request.method == "POST":
+        session["student_name"] = request.form["name"]
+        session["student_usn"] = request.form["usn"]
+
+    # Prevent direct access
+    if "student_name" not in session:
+        return redirect("/student-login")
+
     conn = get_db()
     questions = conn.execute("SELECT * FROM questions").fetchall()
     conn.close()
+
     return render_template("exam.html", questions=questions)
-
-
-# ---------------- SUBMIT EXAM ----------------
-@app.route("/submit-exam", methods=["POST"])
-def submit_exam():
+# ---------------- SUBMIT TEST ----------------
+@app.route("/submit-test", methods=["POST"])
+def submit_test():
     conn = get_db()
     questions = conn.execute("SELECT * FROM questions").fetchall()
 
     score = 0
     for q in questions:
-        if request.form.get(f"q{q['id']}") == q["answer"]:
+        selected = request.form.get(f"q{q['id']}")
+        if selected == q["answer"]:
             score += 1
 
     conn.execute(
         "INSERT INTO results (name, usn, marks) VALUES (?, ?, ?)",
-        (session["student_name"], session["student_usn"], score)
+        (session["student_name"], session["student_usn"], str(score))
     )
 
     conn.commit()
     conn.close()
 
-    return render_template("score.html", score=score)
+    total = len(questions)
+    return render_template("score.html", score=score, total=total)
+
+
+# ---------------- BLOCK EXAM ----------------
+@app.route("/block-exam", methods=["POST"])
+def block_exam():
+    conn = get_db()
+    conn.execute(
+        "INSERT INTO results (name, usn, marks) VALUES (?, ?, ?)",
+        (session.get("student_name"), session.get("student_usn"), "BLOCKED")
+    )
+    conn.commit()
+    conn.close()
+    return "", 204
+
+
+# ---------------- ADD QUESTIONS ----------------
+@app.route("/add-questions", methods=["GET", "POST"])
+def add_questions():
+    conn = get_db()
+
+    if request.method == "POST":
+        conn.execute("""
+            INSERT INTO questions (question, option1, option2, option3, option4, answer)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """, (
+            request.form["question"],
+            request.form["option1"],
+            request.form["option2"],
+            request.form["option3"],
+            request.form["option4"],
+            request.form["answer"]
+        ))
+        conn.commit()
+
+    questions = conn.execute("SELECT * FROM questions").fetchall()
+    next_qno = len(questions) + 1
+    conn.close()
+
+    return render_template("add_questions.html", questions=questions, next_qno=next_qno)
 
 
 # ---------------- MANAGE STUDENTS ----------------
@@ -219,8 +230,10 @@ def manage_students():
 @app.route("/add-student", methods=["POST"])
 def add_student():
     conn = get_db()
-    conn.execute("INSERT OR IGNORE INTO students VALUES (?, ?)",
-                 (request.form["name"], request.form["usn"]))
+    conn.execute(
+        "INSERT OR IGNORE INTO students VALUES (?, ?)",
+        (request.form["name"], request.form["usn"])
+    )
     conn.commit()
     conn.close()
     return redirect("/manage-students")
@@ -239,9 +252,9 @@ def remove_student():
 @app.route("/view-results")
 def view_results():
     conn = get_db()
-    results = conn.execute("SELECT * FROM results").fetchall()
+    rows = conn.execute("SELECT * FROM results").fetchall()
     conn.close()
-    return render_template("view_results.html", results=results)
+    return render_template("view_results.html", rows=rows)
 
 
 # ---------------- DOWNLOAD EXCEL ----------------
@@ -256,17 +269,12 @@ def download_excel():
     today = datetime.now().strftime("%d-%m-%Y")
     filename = f"attendance_report_{today}.xlsx"
 
-    with pd.ExcelWriter(filename, engine="openpyxl") as writer:
-        df.to_excel(writer, index=False, startrow=2)
-        ws = writer.sheets["Sheet1"]
-        ws["A1"] = "APTITUDE TEST REPORT"
-        ws["A2"] = f"Date: {today}"
-
+    df.to_excel(filename, index=False)
     return send_file(filename, as_attachment=True)
 
 
 # ---------------- RESET ----------------
-@app.route("/reset")
+@app.route("/reset-day")
 def reset():
     conn = get_db()
     conn.execute("DELETE FROM results")

@@ -1,40 +1,55 @@
 <!DOCTYPE html>
 <html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
 <body>
 
-<h2>Admin Dashboard</h2>
+<div class="overlay">
+<div class="container fade">
 
-<h3>Add Question {{ qno }}</h3>
+<h1>Admin Dashboard</h1>
+
+<!-- Add Question Section -->
+<div class="card">
+<h2>Add Question {{ qno }}</h2>
+
 <form method="POST" action="/add-question">
 
 <input type="hidden" name="qno" value="{{ qno }}">
 
-Question:<br>
-<input name="question"><br><br>
+<label>Question</label><br>
+<input type="text" name="question" required><br>
 
-Option1:<br>
-<input name="o1"><br><br>
+<label>Option 1</label><br>
+<input type="text" name="o1" required><br>
 
-Option2:<br>
-<input name="o2"><br><br>
+<label>Option 2</label><br>
+<input type="text" name="o2" required><br>
 
-Option3:<br>
-<input name="o3"><br><br>
+<label>Option 3</label><br>
+<input type="text" name="o3" required><br>
 
-Option4:<br>
-<input name="o4"><br><br>
+<label>Option 4</label><br>
+<input type="text" name="o4" required><br>
 
-Answer:<br>
-<input name="ans"><br><br>
+<label>Correct Answer (1–4)</label><br>
+<input type="number" name="ans" min="1" max="4" required><br><br>
 
-<button>Add Question</button>
+<button type="submit">Add Question</button>
 </form>
+</div>
 
-<hr>
+<br>
 
-<p>Total Students Attended: {{ total }}</p>
+<!-- Results Section -->
+<div class="card">
+<h2>Student Results</h2>
 
-<table border="1">
+<p><b>Total Students Attended:</b> {{ total }}</p>
+
+<table>
 <tr>
 <th>Name</th>
 <th>USN</th>
@@ -49,27 +64,50 @@ Answer:<br>
 </tr>
 {% endfor %}
 </table>
+</div>
 
-<h3>Absent Students</h3>
+<br>
+
+<!-- Absent Students -->
+<div class="card">
+<h2>Absent Students</h2>
+
+{% if absent %}
 <ul>
 {% for s in absent %}
 <li>{{ s[0] }} - {{ s[1] }}</li>
 {% endfor %}
 </ul>
+{% else %}
+<p>No absent students.</p>
+{% endif %}
+</div>
 
-<h3>Add Student</h3>
+<br>
+
+<!-- Add Student -->
+<div class="card">
+<h2>Add Student</h2>
+
 <form method="POST" action="/add-student">
-Name:<br>
-<input name="name"><br>
-USN:<br>
-<input name="usn"><br><br>
-<button>Add Student</button>
-</form>
+<label>Name</label><br>
+<input type="text" name="name" required><br>
 
-<br><br>
+<label>USN</label><br>
+<input type="text" name="usn" required><br><br>
+
+<button type="submit">Add Student</button>
+</form>
+</div>
+
+<br>
+
 <a href="/download-excel">
-<button>Download Excel</button>
+<button>Download Excel Report</button>
 </a>
+
+</div>
+</div>
 
 </body>
 </html>

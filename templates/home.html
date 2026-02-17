@@ -1,4 +1,10 @@
-<link rel="stylesheet" href="/static/style.css">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aptitude Test Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
 
 <div class="overlay">
 <div class="container fade">
@@ -17,11 +23,11 @@ problem-solving ability, and placement readiness.
 <br>
 
 <a href="/admin-login">
-<button>Admin Portal</button>
+<button type="button">Admin Portal</button>
 </a>
 
 <a href="/student-login">
-<button>Student Portal</button>
+<button type="button">Student Portal</button>
 </a>
 
 </div>
@@ -34,3 +40,6 @@ Powered by Class Aptitude System
 
 </div>
 </div>
+
+</body>
+</html>
